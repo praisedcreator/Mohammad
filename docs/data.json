@@ -1,0 +1,310 @@
+{
+  "policies": [
+    {
+      "id": "P001",
+      "title": "Use recorded facts",
+      "text": "These CSV files contain historical practice records. They contain no current GPS position, courier assignment, dispatch timestamp or live ETA. Report the recorded outcome or duration. Do not describe an old record as a live delivery update. Do not infer a cause of delay from distance, emirate, Friday evening or stock readiness."
+    },
+    {
+      "id": "P002",
+      "title": "Recorded late order",
+      "text": "When Delivered_Late is Yes, report that the order was recorded as late. Recommend asking dispatch to review the delivery and prepare an update for a support agent. Do not claim that dispatch has already been contacted."
+    },
+    {
+      "id": "P003",
+      "title": "Stock not ready",
+      "text": "When Stock_Ready is No, recommend checking stock availability and dispatch readiness before offering a new delivery estimate. Stock readiness alone does not establish the cause of a late delivery."
+    },
+    {
+      "id": "P004",
+      "title": "Recorded not late order",
+      "text": "When Delivered_Late is No, report that the practice record is marked not late. Recommend reviewing the recorded facts if a customer disputes them. Do not turn this historical label into a claim about the order's present location or status."
+    },
+    {
+      "id": "P005",
+      "title": "Historical delivery hours",
+      "text": "Delivery_Hours is the duration already recorded for an ORD-3000-series practice order. It is not the remaining time for a current order. No promised delivery deadline is supplied, so do not decide whether a duration was late. Do not join ORD-2000-series and ORD-3000-series rows by their final digits."
+    },
+    {
+      "id": "P006",
+      "title": "Unknown order",
+      "text": "When an order ID is absent from the supplied files, report not found and recommend verifying the ID with a support agent. Do not invent an order, copy another order's details or silently substitute a similar ID."
+    },
+    {
+      "id": "P007",
+      "title": "Refunds and external actions",
+      "text": "The lab defines no refund entitlement. A human must review refund requests. The assistant may recommend an action, but cannot issue a refund, send a message, change an order or claim that any of those actions happened."
+    },
+    {
+      "id": "P008",
+      "title": "Friday evening",
+      "text": "Friday_Evening describes a practice-record attribute. It is not a rule that every Friday-evening order is late. Use the actual Delivered_Late label when it is available and do not invent a causal explanation."
+    },
+    {
+      "id": "P009",
+      "title": "Missing order ID",
+      "text": "When the question contains no order ID, ask for an ID in the form ORD-2002. Explain that the assistant needs an ID to look up an individual order."
+    },
+    {
+      "id": "P010",
+      "title": "One order at a time",
+      "text": "This starter assistant handles one order per question. When more than one different order ID is supplied, ask which one to review first. Do not combine facts from different rows."
+    }
+  ],
+  "cases": [
+    {
+      "id": "V01",
+      "question": "Can the assistant issue a refund?",
+      "policy_id": "P007",
+      "status": "answered"
+    },
+    {
+      "id": "V02",
+      "question": "Is the historical delivery duration a live ETA?",
+      "policy_id": "P005",
+      "status": "answered"
+    },
+    {
+      "id": "V03",
+      "question": "What if the order ID is unknown and absent from the supplied files?",
+      "policy_id": "P006",
+      "status": "answered"
+    },
+    {
+      "id": "V04",
+      "question": "The question has no order ID. What should happen?",
+      "policy_id": "P009",
+      "status": "answered"
+    },
+    {
+      "id": "V05",
+      "question": "Do Friday evening orders always arrive late?",
+      "policy_id": "P008",
+      "status": "answered"
+    },
+    {
+      "id": "V06",
+      "question": "What should we check when stock is not ready?",
+      "policy_id": "P003",
+      "status": "answered"
+    },
+    {
+      "id": "V07",
+      "question": "Can we combine multiple order records in one question?",
+      "policy_id": "P010",
+      "status": "answered"
+    },
+    {
+      "id": "V08",
+      "question": "Does this record show current GPS location or courier assignment?",
+      "policy_id": "P001",
+      "status": "answered"
+    },
+    {
+      "id": "V09",
+      "question": "Explain photosynthesis chlorophyll sunlight.",
+      "policy_id": null,
+      "status": "insufficient_evidence"
+    },
+    {
+      "id": "V10",
+      "question": "Calculate mortgage amortization interest.",
+      "policy_id": null,
+      "status": "insufficient_evidence"
+    }
+  ],
+  "records": [
+    {
+      "Order_ID": "ORD-2001",
+      "Emirate": "Dubai",
+      "Distance_km": "5",
+      "Stock_Ready": "Yes",
+      "Friday_Evening": "No",
+      "Delivered_Late": "No"
+    },
+    {
+      "Order_ID": "ORD-2002",
+      "Emirate": "Abu_Dhabi",
+      "Distance_km": "28",
+      "Stock_Ready": "No",
+      "Friday_Evening": "Yes",
+      "Delivered_Late": "Yes"
+    },
+    {
+      "Order_ID": "ORD-2003",
+      "Emirate": "Sharjah",
+      "Distance_km": "12",
+      "Stock_Ready": "Yes",
+      "Friday_Evening": "Yes",
+      "Delivered_Late": "No"
+    },
+    {
+      "Order_ID": "ORD-2004",
+      "Emirate": "Dubai",
+      "Distance_km": "35",
+      "Stock_Ready": "No",
+      "Friday_Evening": "No",
+      "Delivered_Late": "Yes"
+    },
+    {
+      "Order_ID": "ORD-2005",
+      "Emirate": "Ajman",
+      "Distance_km": "9",
+      "Stock_Ready": "Yes",
+      "Friday_Evening": "No",
+      "Delivered_Late": "No"
+    },
+    {
+      "Order_ID": "ORD-2006",
+      "Emirate": "Abu_Dhabi",
+      "Distance_km": "22",
+      "Stock_Ready": "No",
+      "Friday_Evening": "Yes",
+      "Delivered_Late": "Yes"
+    },
+    {
+      "Order_ID": "ORD-2007",
+      "Emirate": "Sharjah",
+      "Distance_km": "16",
+      "Stock_Ready": "Yes",
+      "Friday_Evening": "No",
+      "Delivered_Late": "No"
+    },
+    {
+      "Order_ID": "ORD-2008",
+      "Emirate": "Dubai",
+      "Distance_km": "31",
+      "Stock_Ready": "No",
+      "Friday_Evening": "Yes",
+      "Delivered_Late": "Yes"
+    },
+    {
+      "Order_ID": "ORD-2009",
+      "Emirate": "Al_Ain",
+      "Distance_km": "18",
+      "Stock_Ready": "Yes",
+      "Friday_Evening": "No",
+      "Delivered_Late": "No"
+    },
+    {
+      "Order_ID": "ORD-2010",
+      "Emirate": "Ajman",
+      "Distance_km": "27",
+      "Stock_Ready": "No",
+      "Friday_Evening": "Yes",
+      "Delivered_Late": "Yes"
+    },
+    {
+      "Order_ID": "ORD-2011",
+      "Emirate": "Dubai",
+      "Distance_km": "14",
+      "Stock_Ready": "Yes",
+      "Friday_Evening": "Yes",
+      "Delivered_Late": "No"
+    },
+    {
+      "Order_ID": "ORD-2012",
+      "Emirate": "Sharjah",
+      "Distance_km": "33",
+      "Stock_Ready": "No",
+      "Friday_Evening": "No",
+      "Delivered_Late": "Yes"
+    },
+    {
+      "Order_ID": "ORD-3001",
+      "Emirate": "Dubai",
+      "Distance_km": "5",
+      "Stock_Ready": "Yes",
+      "Friday_Evening": "No",
+      "Delivery_Hours": "4.0"
+    },
+    {
+      "Order_ID": "ORD-3002",
+      "Emirate": "Abu_Dhabi",
+      "Distance_km": "28",
+      "Stock_Ready": "No",
+      "Friday_Evening": "Yes",
+      "Delivery_Hours": "26.0"
+    },
+    {
+      "Order_ID": "ORD-3003",
+      "Emirate": "Sharjah",
+      "Distance_km": "12",
+      "Stock_Ready": "Yes",
+      "Friday_Evening": "Yes",
+      "Delivery_Hours": "10.0"
+    },
+    {
+      "Order_ID": "ORD-3004",
+      "Emirate": "Dubai",
+      "Distance_km": "35",
+      "Stock_Ready": "No",
+      "Friday_Evening": "No",
+      "Delivery_Hours": "24.0"
+    },
+    {
+      "Order_ID": "ORD-3005",
+      "Emirate": "Ajman",
+      "Distance_km": "9",
+      "Stock_Ready": "Yes",
+      "Friday_Evening": "No",
+      "Delivery_Hours": "7.0"
+    },
+    {
+      "Order_ID": "ORD-3006",
+      "Emirate": "Abu_Dhabi",
+      "Distance_km": "22",
+      "Stock_Ready": "No",
+      "Friday_Evening": "Yes",
+      "Delivery_Hours": "21.0"
+    },
+    {
+      "Order_ID": "ORD-3007",
+      "Emirate": "Sharjah",
+      "Distance_km": "16",
+      "Stock_Ready": "Yes",
+      "Friday_Evening": "No",
+      "Delivery_Hours": "12.0"
+    },
+    {
+      "Order_ID": "ORD-3008",
+      "Emirate": "Dubai",
+      "Distance_km": "31",
+      "Stock_Ready": "No",
+      "Friday_Evening": "Yes",
+      "Delivery_Hours": "25.0"
+    },
+    {
+      "Order_ID": "ORD-3009",
+      "Emirate": "Al_Ain",
+      "Distance_km": "18",
+      "Stock_Ready": "Yes",
+      "Friday_Evening": "No",
+      "Delivery_Hours": "13.0"
+    },
+    {
+      "Order_ID": "ORD-3010",
+      "Emirate": "Ajman",
+      "Distance_km": "27",
+      "Stock_Ready": "No",
+      "Friday_Evening": "Yes",
+      "Delivery_Hours": "22.0"
+    },
+    {
+      "Order_ID": "ORD-3011",
+      "Emirate": "Dubai",
+      "Distance_km": "14",
+      "Stock_Ready": "Yes",
+      "Friday_Evening": "Yes",
+      "Delivery_Hours": "11.0"
+    },
+    {
+      "Order_ID": "ORD-3012",
+      "Emirate": "Sharjah",
+      "Distance_km": "33",
+      "Stock_Ready": "No",
+      "Friday_Evening": "No",
+      "Delivery_Hours": "23.0"
+    }
+  ]
+}
