@@ -43,6 +43,8 @@ jobs:
         run: python -m pip install -r uae-delivery-assistant-lab/requirements.txt -r inventory-mcp-starter/requirements.txt -r vector-rag-lab/requirements-aws.txt -r tools/requirements-checks.txt
       - name: Run local, mocked SDK, retrieval and MCP integration checks
         run: python tools/run_checks.py
+      - name: Check insurance demo parity against Python
+        run: node insurance-policy-review/test_browser.cjs python
 
   bicep-validation:
     name: Azure Bicep compilation
