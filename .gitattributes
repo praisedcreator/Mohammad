@@ -1,1 +1,3 @@
 * text=auto eol=lf
+docs/insurance-review/*.pdf binary
+docs/insurance-review/*.mp4 binary

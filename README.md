@@ -10,7 +10,7 @@ Practical Python proofs of concept and technical enablement material by **Mohamm
 
 **Reviewer shortcuts:** [Skills and code evidence](docs/skills-evidence.md) · [Guided demo](docs/guided-demo.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md)
 
-**Featured applied AI project:** [Insurance policy review and compliance agent](insurance-policy-review/) · [Interactive browser demo](https://praisedcreator.github.io/Mohammad/insurance-review/). Compare fictional policy documents, inspect checklist findings and record a separate human review.
+**Featured applied AI project:** [Insurance policy review and compliance agent](insurance-policy-review/) · [Interactive browser demo](https://praisedcreator.github.io/Mohammad/insurance-review/). [Two-minute walkthrough](https://praisedcreator.github.io/Mohammad/insurance-review/#walkthrough) · [Recorded Gemini output](insurance-policy-review/gemini-example.json). Read a sample PDF, verify the amounts and draft a follow-up for a human reviewer.
 
 ## Career background and project dates
 
@@ -22,7 +22,7 @@ See the [career timeline and project register](docs/career-timeline.md) for role
 
 | Project | What it demonstrates | Implementation scope |
 | --- | --- | --- |
-| [Insurance policy review and compliance agent](insurance-policy-review/) | Document field extraction, quote/policy reconciliation, internal QA checklist, evidence, tool calling and separate human review | Fictional insurance records; offline Python/SQLite and browser demonstration, optional OpenAI adapter with mocked API tests |
+| [Insurance policy review and compliance agent](insurance-policy-review/) | PDF extraction, eight checks, AI-assisted prioritization, email drafting and a human decision | Fictional cases, tested live Gemini briefing, local Python API, SQLite event queue, webhook and session dashboard |
 | [Delivery support assistant](uae-delivery-assistant-lab/) | Python, local policy retrieval for RAG, structured answers, function calling and provider adapters | Training POC with Microsoft Foundry and Google Cloud adapters; local evaluation and mocked HTTP tests |
 | [Inventory review agent](inventory-agent/) and [MCP toolkit](inventory-mcp-starter/) | Bounded tool orchestration, deterministic business checks, durable proposals and human review | Fictional inventory, offline replay and separate review/simulation; optional Claude-on-Vertex adapter |
 | [Retail inventory dashboard](retail-dashboard-tutorial/) | Streamlit, BigQuery SQL, exception inspection, source drill-down and Docker configuration | Configurable cloud prototype with Gemini/Vertex AI integration |
@@ -105,7 +105,7 @@ python -m venv .venv
 - [Cloud and automation project guide](docs/cloud-foundations.md)
 - [Contribution guide](CONTRIBUTING.md)
 
-These are educational prototypes, not production deployments. The delivery records and inventory fixtures contain practice data. Cloud request contracts are tested with stubs/mocks; no live cloud success, customer savings or model-quality benchmark is inferred from them. Credentials, runtime state and private configuration are excluded.
+These are educational prototypes, not production deployments. The delivery records and inventory fixtures contain practice data. The insurance project includes a recorded Gemini run with fictional signals. Other cloud adapter tests use stubs or mocks. The examples do not establish customer savings or production accuracy. Credentials, runtime state and private configuration are excluded.
 
 ## License
 
