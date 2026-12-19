@@ -140,6 +140,7 @@ const el=(tag,content,cls)=>{const x=document.createElement(tag); x.textContent=
 const labels={READY_FOR_REVIEW:"Ready for review",REQUEST_CORRECTIONS:"Corrections needed",REQUEST_EVIDENCE:"Evidence needed"};
 const historyRows=[];
 let local=false,live=false,nano=false,pack=null,currentFile=null,report=null,proposal=null,brief=null,trace=[],entry=null,apiResult=null,busy=false;
+let activeDevice=null;
 function addTrace(event,detail){
   trace.push({sequence:trace.length+1,event,detail});
   $("trace").replaceChildren(...trace.map(t=>el("li",t.event.replaceAll("_"," ")+" · "+t.detail)));
@@ -161,7 +162,7 @@ function controls(){
   $("reviewer").disabled=busy||!!proposal&&!pending;
   $("email").disabled=$("save-email").disabled=busy||!proposal;
   $("ai").hidden=!(live||nano)||!report||!!proposal||!!apiResult;
-  $("ai").textContent=live?"Generate live Gemini brief":"Generate on-device AI brief";
+  $("ai").textContent=activeDevice?"Cancel on-device generation":live?"Generate live Gemini brief":"Generate on-device AI brief";
 }
 function renderFindings(){
   const flags=issuesOf(report);
@@ -188,6 +189,7 @@ function renderBrief(){
   entry.source=$("ai-source").textContent;stats();controls();
 }
 function reset(){
+  activeDevice?.abort();activeDevice=null;
   report=proposal=brief=apiResult=entry=null;trace=[];
   for(const id of ["summary","findings","review-status","trace","ai-status","outbox","documents","action","count"])$(id).replaceChildren();
   $("case-description").textContent=pack?.description||"Choose another PDF or select a practice case.";
@@ -239,7 +241,7 @@ async function intake(file){
   }finally{busy=false;controls();$("pdf").value="";}
 }
 async function api(path,body,pdf=false,ai=false){
-  const res=await fetch("/api/"+path,{method:"POST",headers:{"Content-Type":pdf?"application/pdf":"application/json","X-Review-Demo":"1","X-Review-AI":ai?"gemini":"offline"},body:pdf?body:JSON.stringify(body)});
+  const res=await fetch("/api/"+path,{method:"POST",headers:{"Content-Type":pdf?"application/pdf":"application/json","X-Review-Demo":"1","X-Review-AI":ai?"gemini":"offline"},body:pdf?body:JSON.stringify(body),signal:AbortSignal.timeout(35000)});
   if(!res.ok)throw Error("Local service could not record this request. Check the current review state.");
   return res.json();
 }
@@ -253,7 +255,9 @@ async function serverProposal(ai){
   return result;
 }
 async function generate(){
-  busy=true;controls();$("ai-status").textContent="Preparing a review brief…";
+  if(activeDevice){activeDevice.abort();return;}
+  busy=live;controls();$("ai-status").textContent=live?"Preparing a review brief…":"Generating on this device. You can prepare the current draft at any time.";
+  const token=report;
   try{
     if(live){
       apiResult=await serverProposal(true);
@@ -261,22 +265,32 @@ async function generate(){
       if(ai.mode!=="live_gemini")throw Error("Live AI unavailable or invalid. Using the checklist instead.");
       brief={...ai,label:"Live Gemini",plan:checkPlan(ai.plan,report)};
     }else{
-      const session=await LanguageModel.create({expectedOutputs:[{type:"text",languages:["en"]}]});
+      const controller=new AbortController(),signal=controller.signal;
+      activeDevice=controller;$("ai").textContent="Cancel on-device generation";
+      const limit=setTimeout(()=>controller.abort(),120000);
+      const deadline=new Promise((_,reject)=>signal.addEventListener("abort",()=>reject(Error("Time limit reached")),{once:true}));
+      let session;
       try{
+        session=await Promise.race([LanguageModel.create({expectedOutputs:[{type:"text",languages:["en"]}],signal}),deadline]);
         const ids=issuesOf(report).map(f=>f.id);
         const schema={type:"object",properties:{order:{type:"array",items:{type:"string",...(ids.length?{enum:ids}:{})},minItems:ids.length,maxItems:ids.length},reason:{type:"string"},request:{type:"string"}},required:["order","reason","request"],additionalProperties:false};
-        const reply=await session.prompt("Plan an internal review. For order copy every flagged id exactly once in priority order. In reason explain where to start. In request write one polite sentence to operations covering those topics. No digits, codes or decisions in the prose. Empty flags mean request a final human check. Flags: "+JSON.stringify(flagsOf(report)),{responseConstraint:schema});
+        const reply=await Promise.race([session.prompt("Rank these flags in order using each id once. Give a brief reason and one short request to operations. No numbers, codes or decisions in the prose. If empty, request a final human check. Flags: "+JSON.stringify(flagsOf(report)),{responseConstraint:schema,signal}),deadline]);
+        if(signal.aborted||token!==report||proposal)return;
         brief={mode:"device",label:"On-device AI",plan:checkPlan(JSON.parse(reply),report)};
-      }finally{session.destroy();}
+      }finally{clearTimeout(limit);session?.destroy();}
     }
     $("ai-status").textContent="Draft generated. Check it before use.";addTrace("ai_brief",brief.mode);
   }catch(e){
-    $("ai-status").textContent="No valid AI result. The current brief remains available.";
+    if(token!==report||proposal)return;
+    $("ai-status").textContent="AI unavailable, too slow or invalid. Continue with the current brief.";
     addTrace("ai_unavailable","No new AI wording accepted");
-  }finally{busy=false;renderBrief();}
+  }finally{
+    if(token===report&&!proposal){activeDevice=null;busy=false;renderBrief();}
+  }
 }
 async function prepare(){
   if(busy||!report||proposal)return;
+  if(activeDevice){activeDevice.abort();activeDevice=null;$("ai-status").textContent="Prepared with the current brief.";}
   busy=true;controls();
   try{
     if(local&&!apiResult)apiResult=await serverProposal(false);
@@ -331,11 +345,13 @@ async function init(){
   if(local){
     $("mode").textContent=live?"Local API · Gemini enabled":"Local API · SQLite";
     $("pdfnote").textContent+=" Preparing a proposal stores the extracted data on this computer.";
-  }else if(window.LanguageModel){
-    try{nano=await LanguageModel.availability({expectedOutputs:[{type:"text",languages:["en"]}]})==="available";}catch{}
   }
   for(const c of SPEC.cases){$("case").add(new Option(c.id+" — "+c.title,c.id));}
   busy=false;$("case").value="CASE-002";choose();
+  if(!local&&window.LanguageModel){
+    try{nano=await LanguageModel.availability({expectedOutputs:[{type:"text",languages:["en"]}]})==="available";}catch{}
+    controls();
+  }
 }
 init();
 }
