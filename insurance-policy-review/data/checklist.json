@@ -1,0 +1,14 @@
+{
+  "version": "demo-1.0",
+  "scope": "Fictional internal policy-issuance QA checklist. No legal or regulatory determination.",
+  "rules": [
+    {"id": "QA-01", "title": "Policyholder and asset consistency", "fields": ["customer_id", "asset_id"], "operation": "equal", "instruction": "Policyholder and asset identifiers must match the accepted quote."},
+    {"id": "QA-02", "title": "Coverage period", "fields": ["start_date", "end_date"], "operation": "period", "instruction": "The quoted and issued dates must match, and each period must end after it starts."},
+    {"id": "QA-03", "title": "Coverage limit", "fields": ["coverage_limit_aed"], "operation": "at_least", "instruction": "The issued coverage limit must be at least the accepted quote limit."},
+    {"id": "QA-04", "title": "Deductible", "fields": ["deductible_aed"], "operation": "at_most", "instruction": "The issued deductible cannot exceed the accepted quote deductible."},
+    {"id": "QA-05", "title": "Premium reconciliation", "fields": ["premium_aed"], "operation": "equal_money", "instruction": "The total issued premium (AED) must match the accepted quote."},
+    {"id": "QA-06", "title": "Exclusions acknowledgement", "fields": ["exclusions_acknowledged"], "operation": "confirmed", "instruction": "The case pack must contain evidence of the customer's exclusions acknowledgement."},
+    {"id": "QA-07", "title": "Identity evidence", "fields": ["identity_verified"], "operation": "confirmed", "instruction": "The case pack must contain the fictional internal identity verification record."},
+    {"id": "QA-08", "title": "Cancellation disclosure", "fields": ["cancellation_disclosed"], "operation": "confirmed", "instruction": "The issued policy must record the cancellation disclosure."}
+  ]
+}

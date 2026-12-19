@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "id": "CASE-001", "title": "Complete policy pack", "description": "All eight checks pass, but a human still decides whether to complete the review.",
+      "quote": "customer_id: DEMO-C100\nasset_id: DEMO-VEH100\nstart_date: 2027-01-01\nend_date: 2028-01-01\ncoverage_limit_aed: 70000\ndeductible_aed: 500\npremium_aed: 1250",
+      "policy": "customer_id: DEMO-C100\nasset_id: DEMO-VEH100\nstart_date: 2027-01-01\nend_date: 2028-01-01\ncoverage_limit_aed: 70000\ndeductible_aed: 500\npremium_aed: 1250\ncancellation_disclosed: yes",
+      "evidence": "exclusions_acknowledged: yes\nidentity_verified: yes"
+    },
+    {
+      "id": "CASE-002", "title": "Quote and policy mismatch", "description": "Coverage, deductible and premium differ from the accepted quote.",
+      "quote": "customer_id: DEMO-C200\nasset_id: DEMO-VEH200\nstart_date: 2027-02-01\nend_date: 2028-02-01\ncoverage_limit_aed: 90000\ndeductible_aed: 750\npremium_aed: 1800",
+      "policy": "customer_id: DEMO-C200\nasset_id: DEMO-VEH200\nstart_date: 2027-02-01\nend_date: 2028-02-01\ncoverage_limit_aed: 80000\ndeductible_aed: 1000\npremium_aed: 1900\ncancellation_disclosed: yes",
+      "evidence": "exclusions_acknowledged: yes\nidentity_verified: yes"
+    },
+    {
+      "id": "CASE-003", "title": "Incomplete file", "description": "The issued premium and identity evidence are missing, and cancellation disclosure is unconfirmed.",
+      "quote": "customer_id: DEMO-C300\nasset_id: DEMO-VEH300\nstart_date: 2027-03-01\nend_date: 2028-03-01\ncoverage_limit_aed: 60000\ndeductible_aed: 500\npremium_aed: 1100",
+      "policy": "customer_id: DEMO-C300\nasset_id: DEMO-VEH300\nstart_date: 2027-03-01\nend_date: 2028-03-01\ncoverage_limit_aed: 60000\ndeductible_aed: 500\ncancellation_disclosed: no",
+      "evidence": "exclusions_acknowledged: yes"
+    },
+    {
+      "id": "CASE-004", "title": "Conflicting document fields", "description": "Duplicate values and invalid dates must be investigated.",
+      "quote": "customer_id: DEMO-C400\nasset_id: DEMO-VEH400\nstart_date: 2027-04-01\nend_date: 2028-04-01\ncoverage_limit_aed: 50000\ndeductible_aed: 500\npremium_aed: 950",
+      "policy": "customer_id: DEMO-C400\nasset_id: DEMO-VEH400\nstart_date: 2027-04-01\nend_date: 2027-03-01\ncoverage_limit_aed: 50000\ncoverage_limit_aed: 40000\ndeductible_aed: 500\npremium_aed: 950\ncancellation_disclosed: yes",
+      "evidence": "exclusions_acknowledged: yes\nidentity_verified: yes"
+    }
+  ]
+}
