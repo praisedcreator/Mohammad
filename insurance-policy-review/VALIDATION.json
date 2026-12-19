@@ -1,0 +1,12 @@
+{
+  "validated_on": "2026-12-19",
+  "python_unit_tests_passed": 13,
+  "fixed_cases": 4,
+  "rule_results_compared_browser_python": 32,
+  "source_line_citations_matched": true,
+  "offline_cli_mismatch_and_return_passed": true,
+  "model_tool_calling_contract": "scripted responses only",
+  "live_model_calls": false,
+  "real_customer_data": false,
+  "real_insurance_actions": false
+}
