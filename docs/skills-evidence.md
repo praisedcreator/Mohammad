@@ -1,6 +1,6 @@
 # Skills and Implementation Evidence
 
-The [insurance review project](../insurance-policy-review/README.md) demonstrates synthetic document-field extraction, quote reconciliation, evidence-based QA, constrained model tool calling and a separate review decision. Its [browser/Python parity test](../insurance-policy-review/test_browser.cjs) checks the public demo against the canonical Python results.
+The [insurance review project](../insurance-policy-review/README.md) demonstrates PDF extraction, verified quote comparisons, [Gemini prioritization](../insurance-policy-review/briefing.py), an editable follow-up, separate review decisions and a [local webhook](../insurance-policy-review/serve.py). Its [browser/Python parity test](../insurance-policy-review/test_browser.cjs) checks the public demo against the canonical Python results.
 
 This map helps reviewers find the code, checks and teaching material behind the portfolio. Operational AWS/Azure employment experience remains in the professional profile; a provider adapter alone does not establish a production deployment.
 

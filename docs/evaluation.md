@@ -10,14 +10,14 @@
 
 | Project | Available evidence | What it establishes |
 | --- | --- | --- |
-| Insurance policy review | [Local verification](../insurance-policy-review/VALIDATION.json) and [mismatch example](../insurance-policy-review/examples/mismatch-report.json) | Checklist accuracy for fixed fictional cases, evidence citations, proposal and human-review boundaries, mocked model tool calls and browser parity |
+| Insurance policy review | [Local verification](../insurance-policy-review/VALIDATION.json) and [mismatch example](../insurance-policy-review/examples/mismatch-report.json) | PDF and rule checks, human decisions, local API, webhook retries, browser parity and a [recorded Gemini response](../insurance-policy-review/gemini-example.json) |
 | Delivery assistant | [Local verification](../uae-delivery-assistant-lab/examples/local_verification.json): 12 unit/mocked-HTTP tests and 20 offline evaluation cases passed | Local schema, selected record fields, policy-reference IDs and SDK request serialization |
 | Inventory MCP toolkit | [Release validation](../inventory-mcp-starter/VALIDATION.json): 13 business/configuration tests; STDIO integration and review CLI checks passed | Deterministic business rules, proposal persistence, review boundaries and protocol integration |
 | Inventory agent | Reproducible local tests in `test_agent.py` and `test_subagents.py` | Business rules and scripted/fake-model tool-loop boundaries |
 | Retail dashboard | SQL and application source with explicit data-quality and demand-source flags | Reviewable implementation; no live cloud or trained-forecast result is included |
 | Vector RAG / AWS Bedrock | [Tests](../vector-rag-lab/test_rag.py) and [ten retrieval cases](../vector-rag-lab/cases.json) | Chunk/source integrity, abstention, citation boundaries, embedding dimensions and real AWS SDK request/response contracts with Stubber |
 
-The JSON records are retained evidence from the original project validation. They are not a fresh live cloud benchmark. All included examples are offline or mocked. Human review of generated prose and live service quality is still a separate evaluation task.
+The JSON records are retained evidence from the original project validation. They are not a fresh live cloud benchmark. The insurance briefing includes a live Gemini sample. The automated checks use offline inputs and model doubles. Human review of generated prose and live service quality is still a separate evaluation task.
 
 The vector-case criterion is whether the expected policy appears in the top three retrieved chunks, or the retriever abstains for the supplied out-of-scope case. It is not an end-to-end LLM accuracy score. The local TF-IDF threshold is a heuristic; a different corpus or dense embedding backend needs separate labelled evaluation. The fixed cases can detect regressions but are too small to establish general model quality.
 
