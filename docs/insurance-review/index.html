@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance Policy Review | Mohammad Khalique</title>
+<meta name="description" content="Interactive fictional insurance policy QA, evidence inspection and human review demo.">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div><strong>Mohammad Khalique</strong><span>AI & automation portfolio</span></div><nav><a href="../">Portfolio demo</a><a href="https://github.com/praisedcreator/Mohammad/tree/master/insurance-policy-review">Source & documentation ↗</a></nav></header>
+<main>
+<section class="intro">
+<div class="eyebrow">INSURANCE OPERATIONS · INTERACTIVE DEMO</div>
+<h1>Policy review, backed by evidence.</h1>
+<p>Compare a fictional accepted quote with its issued policy and supporting records. Inspect the findings, prepare a corrective proposal and record a separate human decision.</p>
+<div class="notice">Fictional internal QA rules. Browser checks run locally and make no AI API calls, policy changes or legal compliance determinations.</div>
+</section>
+<section class="workspace">
+<aside class="panel">
+<h2>1. Choose a case</h2>
+<label for="case">Example case</label><select id="case"></select>
+<p id="case-description"></p>
+<div class="documents" id="documents"></div>
+<button id="run" class="primary">Run policy review</button>
+<p class="subtle">The demo runs the same eight checklist rules as the Python agent.</p>
+</aside>
+<section class="panel results" aria-labelledby="findings-title">
+<div class="heading"><h2 id="findings-title">2. Inspect findings</h2><span id="action" class="badge">Ready</span></div>
+<div id="summary" class="metrics" aria-live="polite"><p>Select a case and run the review.</p></div>
+<div id="findings"></div>
+<button id="draft" class="primary" disabled>Prepare review proposal</button>
+</section>
+</section>
+<section class="workspace lower">
+<section class="panel">
+<h2>3. Human review</h2>
+<p id="proposal">No proposal prepared.</p>
+<label for="reviewer">Reviewer (demo label)</label><input id="reviewer" value="Demo reviewer" maxlength="80">
+<div class="buttons"><button id="complete" disabled>Complete review</button><button id="return" disabled>Return for correction</button></div>
+<p id="review-status" role="status"></p>
+</section>
+<section class="panel">
+<div class="heading"><h2>4. Review trace</h2><button id="download" disabled>Download JSON</button></div>
+<ol id="trace"><li>Run a case to record the review steps.</li></ol>
+</section>
+</section>
+<section class="panel architecture">
+<h2>How the project works</h2>
+<div class="flow"><span>Quote & policy</span><b>→</b><span>Field extraction</span><b>→</b><span>Eight QA rules</span><b>→</b><span>Review proposal</span><b>→</b><span>Human decision</span></div>
+<p>The repository also includes a Python CLI, SQLite proposal and trace persistence, an optional OpenAI tool-calling adapter, and automated tests. The browser uses the offline rule engine.</p>
+<a href="https://github.com/praisedcreator/Mohammad/tree/master/insurance-policy-review">View implementation and setup guide ↗</a>
+</section>
+</main>
+<footer>Independent portfolio demonstration · Fictional example data · Mohammad Khalique</footer>
+</body></html>
