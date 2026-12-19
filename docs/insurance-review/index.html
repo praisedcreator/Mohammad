@@ -3,56 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Insurance Policy Review | Mohammad Khalique</title>
-<meta name="description" content="Interactive fictional insurance policy QA, evidence inspection and human review demo.">
-<link rel="stylesheet" href="style.css">
-<script defer src="data.js"></script>
-<script defer src="app.js"></script>
+<title>Insurance policy review | Mohammad Khalique</title>
+<meta name="description" content="Test insurance document review, AI-assisted follow-up and human decisions using fictional data.">
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="data.js?v=2"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
-<header><div><strong>Mohammad Khalique</strong><span>AI & automation portfolio</span></div><nav><a href="../">Portfolio demo</a><a href="https://github.com/praisedcreator/Mohammad/tree/master/insurance-policy-review">Source & documentation ↗</a></nav></header>
+<header><div class="bar">
+  <a class="brand" href="https://github.com/praisedcreator/Mohammad">
+    <svg aria-hidden="true" viewBox="0 0 32 36" width="27" height="31" fill="none"><path d="M16 2 29 7v10q0 10-13 17Q3 27 3 17V7Z" stroke="#5ee2ca" stroke-width="2.4"/><path d="m10 17 4 4 8-9" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Mohammad Khalique</a>
+  <nav><a href="#walkthrough">Watch demo · 2 min</a><a href="#activity">Session overview</a><a href="https://github.com/praisedcreator/Mohammad/tree/master/insurance-policy-review">Code & guide ↗</a></nav>
+</div></header>
 <main>
-<section class="intro">
-<div class="eyebrow">INSURANCE OPERATIONS · INTERACTIVE DEMO</div>
-<h1>Policy review, backed by evidence.</h1>
-<p>Compare a fictional accepted quote with its issued policy and supporting records. Inspect the findings, prepare a corrective proposal and record a separate human decision.</p>
-<div class="notice">Fictional internal QA rules. Browser checks run locally and make no AI API calls, policy changes or legal compliance determinations.</div>
+<div class="hero">
+  <div><div class="kicker">MOTOR INSURANCE &nbsp; / &nbsp; OPERATIONS DEMO</div>
+  <h1>Policy review</h1>
+  <p>Compare a quote with the issued policy, check the evidence and prepare a handover.</p></div>
+  <div class="mode"><span class="dot"></span><span id="mode">Browser only</span></div>
+</div>
+<div class="workspace">
+  <aside>
+    <section class="card">
+      <h2><b>1</b> Review documents</h2>
+      <label for="case">Practice case</label><select id="case"></select>
+      <p id="case-description" class="hint"></p>
+      <div class="documents" id="documents"></div>
+      <button id="run" class="primary wide">Run policy review</button>
+      <div class="divider"></div>
+      <div class="row"><h3>Try a three-page PDF</h3><a href="sample-pack.pdf" download>Download sample</a></div>
+      <p class="hint" id="pdfnote">Use the sample layout and fictional data only. Text PDFs up to 2 MiB. Scans are unsupported.</p>
+      <div class="buttons"><button id="sample">Read sample PDF</button><button id="pick">Choose PDF</button></div>
+      <input id="pdf" hidden type="file" accept=".pdf,application/pdf" aria-describedby="pdfnote">
+      <p role="status" id="pdf-message" class="hint"></p>
+    </section>
+    <section class="card" id="brief">
+      <div class="row"><h3>Review brief</h3><span class="tag" id="ai-source">Checklist</span></div>
+      <h4 id="focus"></h4><p class="hint" id="reason"></p>
+      <div class="hint" id="ai-info"></div>
+      <button id="ai" class="wide" hidden>Generate AI brief</button>
+      <p id="ai-status" class="hint" role="status"></p>
+      <a id="ai-link" href="https://github.com/praisedcreator/Mohammad/blob/master/insurance-policy-review/gemini-example.json" hidden>Inspect the recorded model output ↗</a>
+    </section>
+  </aside>
+  <section class="card results">
+    <div class="row"><h2><b>2</b> Inspect findings</h2><span id="action" class="tag"></span></div>
+    <div id="summary" class="metrics" aria-live="polite"></div>
+    <div class="row control"><h3 id="count">Checklist</h3><label class="switch"><input type="checkbox" id="issues"> Only flagged</label></div>
+    <div id="findings"></div>
+    <button id="draft" class="primary wide" disabled>Prepare review proposal</button>
+  </section>
+</div>
+<div class="workspace" id="handover">
+  <section class="card">
+    <h2><b>3</b> Human review</h2><p id="proposal"></p>
+    <label for="reviewer">Reviewer label</label><input id="reviewer" value="Demo reviewer" maxlength="80">
+    <div class="buttons"><button id="complete" disabled>Complete review</button><button id="return" disabled>Return for correction</button></div>
+    <p id="review-status" role="status"></p>
+    <div class="divider"></div><div class="row"><h3>Review trace</h3><button class="small" id="download" disabled>Download JSON</button></div>
+    <ol id="trace"></ol>
+  </section>
+  <section class="card">
+    <div class="row"><h2><b>4</b> Follow-up draft</h2><span class="tag">Draft only</span></div>
+    <p class="hint">Edit the internal message before sharing. This demo never sends an email.</p>
+    <label for="email">Message to operations</label>
+    <textarea id="email" rows="11" placeholder="Prepare a proposal to generate a draft." disabled></textarea>
+    <div class="buttons"><button id="save-email" disabled>Save draft as text</button></div>
+    <p id="outbox" class="hint" role="status"></p>
+  </section>
+</div>
+<section id="activity" class="card">
+  <div class="row"><h2>Session overview</h2><button id="clear" class="small">Clear history</button></div>
+  <p class="hint">Each review run counts once. History lasts until you refresh or clear it. Timing covers the eight checks only.</p>
+  <div class="stats" id="stats"></div>
+  <div class="scroll"><table><thead><tr><th>Case</th><th>Flags</th><th>Brief</th><th>Check time</th><th>Review status</th></tr></thead><tbody id="history"></tbody></table></div>
 </section>
-<section class="workspace">
-<aside class="panel">
-<h2>1. Choose a case</h2>
-<label for="case">Example case</label><select id="case"></select>
-<p id="case-description"></p>
-<div class="documents" id="documents"></div>
-<button id="run" class="primary">Run policy review</button>
-<p class="subtle">The demo runs the same eight checklist rules as the Python agent.</p>
-</aside>
-<section class="panel results" aria-labelledby="findings-title">
-<div class="heading"><h2 id="findings-title">2. Inspect findings</h2><span id="action" class="badge">Ready</span></div>
-<div id="summary" class="metrics" aria-live="polite"><p>Select a case and run the review.</p></div>
-<div id="findings"></div>
-<button id="draft" class="primary" disabled>Prepare review proposal</button>
-</section>
-</section>
-<section class="workspace lower">
-<section class="panel">
-<h2>3. Human review</h2>
-<p id="proposal">No proposal prepared.</p>
-<label for="reviewer">Reviewer (demo label)</label><input id="reviewer" value="Demo reviewer" maxlength="80">
-<div class="buttons"><button id="complete" disabled>Complete review</button><button id="return" disabled>Return for correction</button></div>
-<p id="review-status" role="status"></p>
-</section>
-<section class="panel">
-<div class="heading"><h2>4. Review trace</h2><button id="download" disabled>Download JSON</button></div>
-<ol id="trace"><li>Run a case to record the review steps.</li></ol>
-</section>
-</section>
-<section class="panel architecture">
-<h2>How the project works</h2>
-<div class="flow"><span>Quote & policy</span><b>→</b><span>Field extraction</span><b>→</b><span>Eight QA rules</span><b>→</b><span>Review proposal</span><b>→</b><span>Human decision</span></div>
-<p>The repository also includes a Python CLI, SQLite proposal and trace persistence, an optional OpenAI tool-calling adapter, and automated tests. The browser uses the offline rule engine.</p>
-<a href="https://github.com/praisedcreator/Mohammad/tree/master/insurance-policy-review">View implementation and setup guide ↗</a>
+<section class="card" id="walkthrough">
+  <div class="row"><h2>Two-minute walkthrough</h2><a href="walkthrough.mp4" download>Download video</a></div>
+  <p class="hint">Follow the sample case from the original quote through the human decision. Narrated with a synthetic voice.</p>
+  <video controls preload="none" playsinline aria-label="Policy review walkthrough">
+    <source src="walkthrough.mp4" type="video/mp4">
+    <track kind="captions" label="English" srclang="en" src="walkthrough.vtt">
+  </video>
 </section>
 </main>
-<footer>Independent portfolio demonstration · Fictional example data · Mohammad Khalique</footer>
+<footer>Independent portfolio demo · Fictional internal rules · No policy changes or legal compliance decisions</footer>
 </body></html>

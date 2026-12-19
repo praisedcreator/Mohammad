@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:04.879
+An accepted quote and an issued policy can look almost identical. In this fictional
+
+00:00:04.879 --> 00:00:09.558
+motor insurance example, three small differences change what the customer would pay
+
+00:00:09.558 --> 00:00:10.178
+or receive.
+
+00:00:10.930 --> 00:00:16.211
+Select Read sample PDF in the public demo. The first page contains the quote. The
+
+00:00:16.211 --> 00:00:21.361
+second contains the policy. The third records the acknowledgements and identity
+
+00:00:21.361 --> 00:00:21.818
+checks.
+
+00:00:22.570 --> 00:00:27.797
+Start with the coverage limit. The accepted quote shows ninety thousand dirhams.
+
+00:00:27.797 --> 00:00:33.219
+The issued policy shows eighty thousand. Open the finding to see both pages and the
+
+00:00:33.219 --> 00:00:34.003
+exact lines.
+
+00:00:34.755 --> 00:00:39.762
+The deductible rose by two hundred and fifty dirhams. The premium rose by one
+
+00:00:39.762 --> 00:00:44.963
+hundred. Five checks passed. Three need attention before a reviewer can complete
+
+00:00:44.963 --> 00:00:45.613
+this file.
+
+00:00:46.366 --> 00:00:51.503
+The local Python app can ask Gemini which issue to check first. It shares only
+
+00:00:51.503 --> 00:00:56.705
+checklist codes, topics and statuses. Case two on the public site shows a saved
+
+00:00:56.705 --> 00:00:57.693
+model response.
+
+00:00:58.446 --> 00:01:03.615
+The model must return each flagged code exactly once. An early response added
+
+00:01:03.615 --> 00:01:08.919
+unrelated codes. The validator discarded it. If generation fails, the checklist
+
+00:01:08.919 --> 00:01:10.598
+still supplies the draft.
+
+00:01:11.350 --> 00:01:17.028
+Select Prepare review proposal. Completion is disabled while issues remain. Choose
+
+00:01:17.028 --> 00:01:22.220
+Return for correction, then check the internal email draft. You can edit or
+
+00:01:22.220 --> 00:01:24.228
+download it. Nothing is sent.
+
+00:01:24.980 --> 00:01:29.546
+In the local app, one database transaction records the human decision and queues a
+
+00:01:29.546 --> 00:01:33.834
+follow-up event. An optional local webhook can receive that event without the
+
+00:01:33.834 --> 00:01:35.393
+underlying policy documents.
+
+00:01:36.145 --> 00:01:41.590
+Switch to case one and prepare a new proposal. All eight checks pass, so a human
+
+00:01:41.590 --> 00:01:47.035
+can complete the review. The session overview tracks flags, decisions, and check
+
+00:01:47.035 --> 00:01:47.443
+times.
+
+00:01:48.196 --> 00:01:53.126
+Try the four practice cases on GitHub Pages. Inspect the report, then open the
+
+00:01:53.126 --> 00:01:58.120
+source guide to run the live Gemini workflow. This is a portfolio demonstration
+
+00:01:58.120 --> 00:01:59.447
+using fictional data.

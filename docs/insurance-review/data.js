@@ -112,5 +112,42 @@ window.INSURANCE_DEMO = {
       "policy": "customer_id: DEMO-C400\nasset_id: DEMO-VEH400\nstart_date: 2027-04-01\nend_date: 2027-03-01\ncoverage_limit_aed: 50000\ncoverage_limit_aed: 40000\ndeductible_aed: 500\npremium_aed: 950\ncancellation_disclosed: yes",
       "evidence": "exclusions_acknowledged: yes\nidentity_verified: yes"
     }
-  ]
+  ],
+  "recording": {
+    "utc": "2026-12-19T17:06:00.846135+00:00",
+    "case": "CASE-002",
+    "model": "gemini-3.1-flash-lite",
+    "elapsed_ms": 1070,
+    "signals": [
+      {
+        "id": "QA-03",
+        "topic": "Coverage limit",
+        "status": "FAIL"
+      },
+      {
+        "id": "QA-04",
+        "topic": "Deductible",
+        "status": "FAIL"
+      },
+      {
+        "id": "QA-05",
+        "topic": "Premium reconciliation",
+        "status": "FAIL"
+      }
+    ],
+    "plan": {
+      "order": [
+        "QA-03",
+        "QA-04",
+        "QA-05"
+      ],
+      "reason": "Verifying the maximum liability threshold is essential before assessing cost-sharing obligations or financial adjustments.",
+      "request": "Please review the discrepancies identified regarding policy limits, deductible applications, and premium balancing for the reported accounts."
+    },
+    "tokens": {
+      "promptTokenCount": 215,
+      "candidatesTokenCount": 86,
+      "totalTokenCount": 301
+    }
+  }
 };
