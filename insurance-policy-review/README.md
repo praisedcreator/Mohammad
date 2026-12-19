@@ -29,7 +29,7 @@ An early model response added unrelated codes. The validator rejected the draft.
 
 | Mode | Where data goes | How to identify an AI result |
 | --- | --- | --- |
-| Public website | The PDF stays in your browser. No cloud key required. | CASE-002 is labelled **Saved AI brief**. Other cases use a template. A compatible browser with an already available [on-device model](https://developer.chrome.com/docs/ai/prompt-api) can also generate a brief. That optional path was not verified. |
+| Public website | The PDF stays in your browser. No cloud key required. | CASE-002 is labelled **Saved AI brief**. Other cases use a template. A compatible browser with an already available [on-device model](https://developer.chrome.com/docs/ai/prompt-api) can also generate a brief. This worked in a compatible Chrome session with the practice PDF. It can take time. You can cancel or prepare the current draft while you wait. |
 | Local Python app | The browser submits the practice file to the local service when you request a proposal or brief. | The **Live Gemini** label confirms a fresh model result. Otherwise the checklist remains available. |
 | OpenAI tool calling | An optional separate command sends the selected built-in fictional case and tool outputs to OpenAI. | Scripted tests cover this adapter. Live OpenAI inference remains unverified. |
 
