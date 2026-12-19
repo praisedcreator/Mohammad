@@ -1,0 +1,252 @@
+{
+  "run_id": "9b8b09daed7e4a8ab39f51fb8af0af44",
+  "mode": "offline",
+  "proposal": {
+    "id": "PR-2d2410ba4970e919",
+    "hash": "2d2410ba4970e919b997cdb52134173d6e908838c9e9af100b3df07ded971063",
+    "status": "AWAITING_REVIEW",
+    "reviewer": null,
+    "case": {
+      "id": "CASE-002",
+      "title": "Quote and policy mismatch",
+      "description": "Coverage, deductible and premium differ from the accepted quote.",
+      "quote": "customer_id: DEMO-C200\nasset_id: DEMO-VEH200\nstart_date: 2027-02-01\nend_date: 2028-02-01\ncoverage_limit_aed: 90000\ndeductible_aed: 750\npremium_aed: 1800",
+      "policy": "customer_id: DEMO-C200\nasset_id: DEMO-VEH200\nstart_date: 2027-02-01\nend_date: 2028-02-01\ncoverage_limit_aed: 80000\ndeductible_aed: 1000\npremium_aed: 1900\ncancellation_disclosed: yes",
+      "evidence": "exclusions_acknowledged: yes\nidentity_verified: yes"
+    },
+    "report": {
+      "case_id": "CASE-002",
+      "checklist_version": "demo-1.0",
+      "action": "REQUEST_CORRECTIONS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 3,
+        "MISSING": 0,
+        "ERROR": 0
+      },
+      "findings": [
+        {
+          "id": "QA-01",
+          "title": "Policyholder and asset consistency",
+          "status": "PASS",
+          "detail": "Identifiers match.",
+          "rule": "Policyholder and asset identifiers must match the accepted quote.",
+          "evidence": [
+            {
+              "document": "quote",
+              "line": 1,
+              "quote": "customer_id: DEMO-C200"
+            },
+            {
+              "document": "policy",
+              "line": 1,
+              "quote": "customer_id: DEMO-C200"
+            },
+            {
+              "document": "quote",
+              "line": 2,
+              "quote": "asset_id: DEMO-VEH200"
+            },
+            {
+              "document": "policy",
+              "line": 2,
+              "quote": "asset_id: DEMO-VEH200"
+            }
+          ]
+        },
+        {
+          "id": "QA-02",
+          "title": "Coverage period",
+          "status": "PASS",
+          "detail": "Quote 2027-02-01 to 2028-02-01; policy 2027-02-01 to 2028-02-01. Periods match and are valid.",
+          "rule": "The quoted and issued dates must match, and each period must end after it starts.",
+          "evidence": [
+            {
+              "document": "quote",
+              "line": 3,
+              "quote": "start_date: 2027-02-01"
+            },
+            {
+              "document": "policy",
+              "line": 3,
+              "quote": "start_date: 2027-02-01"
+            },
+            {
+              "document": "quote",
+              "line": 4,
+              "quote": "end_date: 2028-02-01"
+            },
+            {
+              "document": "policy",
+              "line": 4,
+              "quote": "end_date: 2028-02-01"
+            }
+          ]
+        },
+        {
+          "id": "QA-03",
+          "title": "Coverage limit",
+          "status": "FAIL",
+          "detail": "Quote AED 90,000.00; policy AED 80,000.00. Does not meet checklist.",
+          "rule": "The issued coverage limit must be at least the accepted quote limit.",
+          "evidence": [
+            {
+              "document": "quote",
+              "line": 5,
+              "quote": "coverage_limit_aed: 90000"
+            },
+            {
+              "document": "policy",
+              "line": 5,
+              "quote": "coverage_limit_aed: 80000"
+            }
+          ]
+        },
+        {
+          "id": "QA-04",
+          "title": "Deductible",
+          "status": "FAIL",
+          "detail": "Quote AED 750.00; policy AED 1,000.00. Does not meet checklist.",
+          "rule": "The issued deductible cannot exceed the accepted quote deductible.",
+          "evidence": [
+            {
+              "document": "quote",
+              "line": 6,
+              "quote": "deductible_aed: 750"
+            },
+            {
+              "document": "policy",
+              "line": 6,
+              "quote": "deductible_aed: 1000"
+            }
+          ]
+        },
+        {
+          "id": "QA-05",
+          "title": "Premium reconciliation",
+          "status": "FAIL",
+          "detail": "Quote AED 1,800.00; policy AED 1,900.00. Does not meet checklist.",
+          "rule": "The total issued premium (AED) must match the accepted quote.",
+          "evidence": [
+            {
+              "document": "quote",
+              "line": 7,
+              "quote": "premium_aed: 1800"
+            },
+            {
+              "document": "policy",
+              "line": 7,
+              "quote": "premium_aed: 1900"
+            }
+          ]
+        },
+        {
+          "id": "QA-06",
+          "title": "Exclusions acknowledgement",
+          "status": "PASS",
+          "detail": "Confirmation recorded.",
+          "rule": "The case pack must contain evidence of the customer's exclusions acknowledgement.",
+          "evidence": [
+            {
+              "document": "evidence",
+              "line": 1,
+              "quote": "exclusions_acknowledged: yes"
+            }
+          ]
+        },
+        {
+          "id": "QA-07",
+          "title": "Identity evidence",
+          "status": "PASS",
+          "detail": "Confirmation recorded.",
+          "rule": "The case pack must contain the fictional internal identity verification record.",
+          "evidence": [
+            {
+              "document": "evidence",
+              "line": 2,
+              "quote": "identity_verified: yes"
+            }
+          ]
+        },
+        {
+          "id": "QA-08",
+          "title": "Cancellation disclosure",
+          "status": "PASS",
+          "detail": "Confirmation recorded.",
+          "rule": "The issued policy must record the cancellation disclosure.",
+          "evidence": [
+            {
+              "document": "policy",
+              "line": 8,
+              "quote": "cancellation_disclosed: yes"
+            }
+          ]
+        }
+      ],
+      "scope": "Fictional internal policy-issuance QA checklist. No legal or regulatory determination."
+    },
+    "proposal": {
+      "action": "REQUEST_CORRECTIONS",
+      "finding_ids": [
+        "QA-03",
+        "QA-04",
+        "QA-05"
+      ],
+      "summary": "Ask the operations reviewer to resolve the flagged findings before completion."
+    },
+    "mode": "offline"
+  },
+  "trace": [
+    {
+      "sequence": 1,
+      "event": "tool",
+      "detail": {
+        "argument_keys": [],
+        "name": "get_documents",
+        "result_hash": "bcadc880ceaa7475c82456737989a9682fc2689826ab02c875a446eff8a0a794"
+      }
+    },
+    {
+      "sequence": 2,
+      "event": "tool",
+      "detail": {
+        "argument_keys": [],
+        "name": "get_checklist",
+        "result_hash": "1f2ff4f6bdd6d104b7d6d747a9958536c72c883db89430f94db3f5ff71eb8899"
+      }
+    },
+    {
+      "sequence": 3,
+      "event": "tool",
+      "detail": {
+        "argument_keys": [],
+        "name": "evaluate_case",
+        "result_hash": "c4745c18fe5d535802cfca90354f2f5e60089e87df2a2eb369d3e788ea3fd67b"
+      }
+    },
+    {
+      "sequence": 4,
+      "event": "tool",
+      "detail": {
+        "argument_keys": [
+          "action",
+          "finding_ids"
+        ],
+        "name": "create_proposal",
+        "result_hash": "62a974079a6dd0db23f7700adcd2f20698ccd71c4451fc4f8cd09a75de63517e"
+      }
+    }
+  ],
+  "review_result": "RETURNED_FOR_CORRECTION",
+  "review_trace": [
+    {
+      "sequence": 5,
+      "event": "human_review",
+      "detail": {
+        "decision": "return",
+        "reviewer": "Demo reviewer",
+        "hash": "2d2410ba4970e919b997cdb52134173d6e908838c9e9af100b3df07ded971063"
+      }
+    }
+  ]
+}
