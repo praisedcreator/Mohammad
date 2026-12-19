@@ -10,16 +10,19 @@ Practical Python proofs of concept and technical enablement material by **Mohamm
 
 **Reviewer shortcuts:** [Skills and code evidence](docs/skills-evidence.md) · [Guided demo](docs/guided-demo.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md)
 
+**Featured applied AI project:** [Insurance policy review and compliance agent](insurance-policy-review/) · [Interactive browser demo](https://praisedcreator.github.io/Mohammad/insurance-review/). Compare fictional policy documents, inspect checklist findings and record a separate human review.
+
 ## Career background and project dates
 
 My professional background includes cloud engineering at Wipro from **September 2013 to December 2020**, followed by cloud instruction and technical enablement roles. I joined **London International Studies and Research Center as Trainer AI and Data Science in September 2026**.
 
-See the [career timeline and project register](docs/career-timeline.md) for role dates, locations and the relevant background behind each project. These examples are portfolio projects published in this repository on **26 October 2026**; they are presented separately from employer delivery history.
+See the [career timeline and project register](docs/career-timeline.md) for role dates, locations and the relevant background behind each project. The original portfolio projects were published on **26 October 2026**; the insurance review project was added in December 2026. The examples are presented separately from employer delivery history.
 
 ## Projects
 
 | Project | What it demonstrates | Implementation scope |
 | --- | --- | --- |
+| [Insurance policy review and compliance agent](insurance-policy-review/) | Document field extraction, quote/policy reconciliation, internal QA checklist, evidence, tool calling and separate human review | Fictional insurance records; offline Python/SQLite and browser demonstration, optional OpenAI adapter with mocked API tests |
 | [Delivery support assistant](uae-delivery-assistant-lab/) | Python, local policy retrieval for RAG, structured answers, function calling and provider adapters | Training POC with Microsoft Foundry and Google Cloud adapters; local evaluation and mocked HTTP tests |
 | [Inventory review agent](inventory-agent/) and [MCP toolkit](inventory-mcp-starter/) | Bounded tool orchestration, deterministic business checks, durable proposals and human review | Fictional inventory, offline replay and separate review/simulation; optional Claude-on-Vertex adapter |
 | [Retail inventory dashboard](retail-dashboard-tutorial/) | Streamlit, BigQuery SQL, exception inspection, source drill-down and Docker configuration | Configurable cloud prototype with Gemini/Vertex AI integration |
