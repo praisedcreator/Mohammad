@@ -10,6 +10,7 @@
 
 | Project | Available evidence | What it establishes |
 | --- | --- | --- |
+| Insurance policy review | [Local verification](../insurance-policy-review/VALIDATION.json) and [mismatch example](../insurance-policy-review/examples/mismatch-report.json) | Checklist accuracy for fixed fictional cases, evidence citations, proposal and human-review boundaries, mocked model tool calls and browser parity |
 | Delivery assistant | [Local verification](../uae-delivery-assistant-lab/examples/local_verification.json): 12 unit/mocked-HTTP tests and 20 offline evaluation cases passed | Local schema, selected record fields, policy-reference IDs and SDK request serialization |
 | Inventory MCP toolkit | [Release validation](../inventory-mcp-starter/VALIDATION.json): 13 business/configuration tests; STDIO integration and review CLI checks passed | Deterministic business rules, proposal persistence, review boundaries and protocol integration |
 | Inventory agent | Reproducible local tests in `test_agent.py` and `test_subagents.py` | Business rules and scripted/fake-model tool-loop boundaries |

@@ -4,6 +4,8 @@ Use this walkthrough to inspect the business task, source evidence and behavior 
 
 ## One command to start
 
+For an insurance operations example, open the [interactive insurance review demo](https://praisedcreator.github.io/Mohammad/insurance-review/) or run `python insurance-policy-review/agent.py run --case CASE-002` from the repository root. Inspect the fictional quote and issued policy, eight QA checks, proposal and trace. Details are in the [insurance project guide](../insurance-policy-review/README.md).
+
 From the repository root:
 
 ```powershell

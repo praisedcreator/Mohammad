@@ -23,10 +23,11 @@ The Wipro roles form one continuous employment period from September 2013 to Dec
 
 ## Portfolio project register
 
-All examples below were published in this repository on **26 October 2026**. This is a repository publication date, not a claim about when an employer commissioned or received a project. The examples remain labelled as portfolio/training work.
+The original examples below were published on **26 October 2026**, with the insurance review project added in December 2026. These dates describe repository publication. The examples remain labelled as portfolio/training work.
 
 | Portfolio project | Publication here | Relevant career context |
 | --- | --- | --- |
+| [Insurance policy review and compliance agent](../insurance-policy-review/README.md) | December 2026 | Applied AI automation portfolio, document QA and separate human review using fictional insurance data |
 | [Delivery support assistant](../uae-delivery-assistant-lab/README.md) | 26 October 2026 | AI/data science instruction and technical demonstrations; current trainer role from September 2026 |
 | [Inventory review agent](../inventory-agent/README.md) and [MCP toolkit](../inventory-mcp-starter/README.md) | 26 October 2026 | Technical enablement, Python demonstrations, operational reasoning and current AI training |
 | [Retail inventory dashboard](../retail-dashboard-tutorial/README.md) | 26 October 2026 | Data science instruction and translating technical workflows into business review tasks |
