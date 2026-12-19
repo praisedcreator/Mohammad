@@ -121,6 +121,10 @@ def analyze(case):
         findings.append({"id": "DOC-01", "title": "Unrecognized document content", "status": "ERROR",
                          "detail": "Document contains unexpected or unrecognized lines.",
                          "rule": "Escalate document-format exceptions for review.", "evidence": ignored})
+    if case.get("source") == "pdf":
+        for finding in findings:
+            for citation in finding["evidence"]:
+                citation["page"] = list(FIELDS).index(citation["document"]) + 1
     counts = {status: sum(row["status"] == status for row in findings)
               for status in ("PASS", "FAIL", "MISSING", "ERROR")}
     action = "REQUEST_CORRECTIONS" if counts["FAIL"] or counts["ERROR"] else (

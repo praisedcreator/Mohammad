@@ -6,7 +6,9 @@ from review import CHECKLIST, CASES, ROOT
 
 target = ROOT.parent / "docs/insurance-review/data.js"
 content = "window.INSURANCE_DEMO = " + json.dumps(
-    {"checklist": CHECKLIST, "cases": list(CASES.values())}, indent=2, ensure_ascii=True
+    {"checklist": CHECKLIST, "cases": list(CASES.values()),
+     "recording": json.loads((ROOT / "gemini-example.json").read_text(encoding="utf-8"))},
+    indent=2, ensure_ascii=True
 ) + ";\n"
 if "--check" in sys.argv:
     if target.read_text(encoding="utf-8") != content:

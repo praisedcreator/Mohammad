@@ -48,6 +48,9 @@ class Store:
                 sequence INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT NOT NULL,
                 event TEXT NOT NULL, detail TEXT NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS outbox (
+                event_id TEXT PRIMARY KEY, body TEXT NOT NULL, delivered INTEGER DEFAULT 0
+            );
         """)
 
     def log(self, run_id, event, detail):
@@ -90,6 +93,12 @@ class Store:
             status = "REVIEW_COMPLETED" if decision == "complete" else "RETURNED_FOR_CORRECTION"
             self.db.execute("UPDATE proposals SET status=?, reviewer=? WHERE id=?",
                             (status, reviewer.strip(), proposal_id))
+            # Queue a minimal notification atomically with the separate human decision.
+            event = {"id": proposal_id + ".reviewed", "event": "review.decided",
+                     "proposal_id": proposal_id, "status": status,
+                     "finding_ids": proposal["proposal"]["finding_ids"]}
+            self.db.execute("INSERT INTO outbox(event_id,body) VALUES(?,?)",
+                            (event["id"], json.dumps(event)))
             self.db.execute("INSERT INTO trace(run_id,event,detail) VALUES(?,?,?)",
                             (proposal_id, "human_review", json.dumps(
                                 {"decision": decision, "reviewer": reviewer.strip(), "hash": expected_hash})))

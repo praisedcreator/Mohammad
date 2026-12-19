@@ -1,12 +1,29 @@
 {
   "validated_on": "2026-12-19",
-  "python_unit_tests_passed": 13,
+  "python_unit_and_integration_tests_passed": 23,
   "fixed_cases": 4,
+  "expected_status_matches": 32,
   "rule_results_compared_browser_python": 32,
   "source_line_citations_matched": true,
   "offline_cli_mismatch_and_return_passed": true,
-  "model_tool_calling_contract": "scripted responses only",
-  "live_model_calls": false,
+  "model_tool_calling_contract": "OpenAI scripted responses only",
+  "live_model_calls": true,
+  "live_model": "gemini-3.1-flash-lite",
+  "live_example": "gemini-example.json",
+  "live_validation": "One saved structured response for CASE-002 and a separate browser-to-local-API sample PDF run. No model accuracy claim.",
+  "invalid_output_examples": [
+    "Topic names instead of rule IDs",
+    "Unrelated rule IDs"
+  ],
+  "mitigation": "Limit the model schema to observed flags. Require exact equality of ID lists after sorting. Use checklist fallback on error.",
+  "pdf_input": "sample-pack.pdf, 3 text pages, 17 fields, 3 flagged amounts",
+  "pdf_extraction_plus_rules": {
+    "platform": "Local Windows, pypdf 6.21.4, in-memory bytes, one warmup, 25 runs",
+    "median_ms": 9.89,
+    "excludes": "disk read, database, model, rendering and human review"
+  },
+  "local_webhook": "Test receiver returned 503, then 204. Both attempts used one event ID. No resend after success.",
   "real_customer_data": false,
-  "real_insurance_actions": false
+  "real_insurance_actions": false,
+  "automatic_emails": false
 }

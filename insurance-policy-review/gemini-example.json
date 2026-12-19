@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-19T17:06:00.846135+00:00",
+  "case": "CASE-002",
+  "model": "gemini-3.1-flash-lite",
+  "elapsed_ms": 1070,
+  "signals": [
+    {
+      "id": "QA-03",
+      "topic": "Coverage limit",
+      "status": "FAIL"
+    },
+    {
+      "id": "QA-04",
+      "topic": "Deductible",
+      "status": "FAIL"
+    },
+    {
+      "id": "QA-05",
+      "topic": "Premium reconciliation",
+      "status": "FAIL"
+    }
+  ],
+  "plan": {
+    "order": [
+      "QA-03",
+      "QA-04",
+      "QA-05"
+    ],
+    "reason": "Verifying the maximum liability threshold is essential before assessing cost-sharing obligations or financial adjustments.",
+    "request": "Please review the discrepancies identified regarding policy limits, deductible applications, and premium balancing for the reported accounts."
+  },
+  "tokens": {
+    "promptTokenCount": 215,
+    "candidatesTokenCount": 86,
+    "totalTokenCount": 301
+  }
+}
