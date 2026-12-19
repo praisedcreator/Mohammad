@@ -8,7 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKS = [
-    ("insurance_review_unit", "insurance-policy-review", ["-m","unittest","-v","test_review.py"]),
+    ("insurance_review_unit", "insurance-policy-review", ["-m","unittest","-v","test_review.py","test_workflow.py"]),
     ("insurance_browser_fixtures", "insurance-policy-review", ["sync_browser.py","--check"]),
     ("delivery_unit", "uae-delivery-assistant-lab", ["-m","unittest","discover","-s","tests","-v"]),
     ("delivery_offline_cases", "uae-delivery-assistant-lab", ["evaluate.py","--provider","offline"]),
